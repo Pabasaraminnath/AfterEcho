@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFTERIMAGE</title>
+<style>html,body{margin:0;height:100%;background:#080d25;overflow:hidden}canvas{display:block;width:100%;height:100%}
+#hud{z-index:4;display:none}
+#ui{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(5,8,25,.35),rgba(5,8,25,.08) 48%,rgba(5,8,25,.34));font-family:system-ui,sans-serif;color:#edf2ff;overflow:auto}
+.box{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 34px;max-width:92vw;min-width:min(340px,88vw);border:1px solid rgba(185,204,255,.38);border-radius:22px;background:linear-gradient(145deg,rgba(17,25,62,.82),rgba(13,15,43,.72));backdrop-filter:blur(14px);box-shadow:0 22px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12)}
+.box:before{content:'';position:absolute;inset:8px;border:1px solid rgba(185,204,255,.12);border-radius:15px;pointer-events:none}
+.logo{font-family:Georgia,serif;font-size:clamp(38px,8vw,68px);font-weight:500;letter-spacing:.16em;margin:0;color:#e6dcff;text-shadow:0 0 18px #8a7cff,0 0 44px rgba(87,230,214,.55)}
+.tag{margin:0 0 12px;color:#c3c9ef;letter-spacing:.08em}h2,h3{margin:6px 0}h2{font-family:Georgia,serif;font-weight:500;letter-spacing:.08em;color:#e8e2ff}h3{color:#8ff1e5;font-size:15px}
+.btn,.slot,#hud button{background:linear-gradient(135deg,rgba(63,74,145,.85),rgba(29,35,91,.9));color:#f0f2ff;border:1px solid rgba(168,183,255,.58);border-radius:12px;padding:11px 22px;font-size:16px;cursor:pointer;min-width:200px;box-shadow:inset 0 1px rgba(255,255,255,.12);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover,.slot:hover:not(:disabled),#hud button:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(92,104,190,.95),rgba(47,52,122,.96));box-shadow:0 0 22px rgba(138,124,255,.48),inset 0 1px rgba(255,255,255,.18)}
+.row{display:flex;gap:8px}.slot{min-width:0;width:64px;padding:12px 0}.slot:disabled{opacity:.35;cursor:not-allowed}.slot.done{border-color:#57e6d6;color:#57e6d6}
+label{display:flex;gap:8px;align-items:center;font-size:16px}
+#hud{position:fixed;top:8px;right:8px;gap:6px;display:none}#hud button{min-width:0;padding:6px 10px;font-size:13px}
+@media(max-width:600px){.box{padding:22px 18px;gap:9px}.btn{min-width:190px}.logo{letter-spacing:.1em}}\n@media(prefers-reduced-motion:reduce){.btn,.slot,#hud button{transition:none}}\n</style>
+</head><body><canvas id="game"></canvas>
+<div id="hud"><button id="hr">Restart (R)</button><button id="ht">Reset (T)</button><button id="hp">Pause (Esc)</button></div>
+<div id="ui"></div>
+<!-- Plain scripts (no modules) so you can just double-click this file. Order matters. -->
+<script src="src/config.js"></script>
+<script src="src/save.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/iso.js"></script>
+<script src="src/level.js"></script>
+<script src="src/player.js"></script>
+<script src="src/echo.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body></html>
